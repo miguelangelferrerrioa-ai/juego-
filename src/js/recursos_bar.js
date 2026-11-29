@@ -30,7 +30,7 @@ function row(k,d,cp,m){const v=Math.floor(S.res[k]||0),pm=(d[k]||0)/10,full=cp&&
   const rt=Math.abs(pm)<.05?'':`<small class="${pm>0?'up':'dn'}">${pm>0?'+':''}${pm.toFixed(1).replace('.',',')}</small>`;
   return `<div class="r${m?' m':''}" title="${nm(k)}"><img src="${ico(k)}"><b class="${full?'full':''}">${v}</b>${rt}</div>`}
 function live(){try{if(typeof S==='undefined'||!S||!S.bld||!S.bld.length)return false;if(typeof LIVE!=='undefined'&&!LIVE)return false;const ts=document.getElementById('titleScreen');if(ts&&ts.style.display!=='none'&&getComputedStyle(ts).display!=='none')return false;return true}catch(e){return false}}
-function paint(){const show=open&&live();col.classList.toggle('open',show);if(!show)return;try{
+function paint(){const show=open&&live();col.classList.toggle('open',show);/* la ficha de la expedición se aparta a la izquierda del panel para no tapar los recursos */{const ec=document.getElementById('expchip');if(ec){const r=col.getBoundingClientRect();ec.style.right=show?Math.round(innerWidth-r.left+8)+'px':'8px'}}if(!show)return;try{
   const d=rate(),cp=typeof cap==='function'?cap():0,mk=window.MATK||[];
   const all=RK.map(r=>r[0]).filter(k=>k!=='elec'&&k!=='rp'||(k==='rp'&&window.rpOn&&rpOn()));
   const on=all.filter(k=>!lockd(k)&&(seen(k)||(window.RES_LV&&RES_LV[k]))),lk=all.filter(k=>lockd(k));
