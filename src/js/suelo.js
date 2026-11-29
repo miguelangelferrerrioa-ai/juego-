@@ -61,7 +61,7 @@ function pump(){const t0=performance.now();let guard=0;
   /* los de alrededor solo si caben sin tirar trozos visibles (antes, con poca memoria, se pisaban unos a otros) */if(!pick&&C.size<MAXC-2)for(const [i,j] of vis(USE,1)){const k=key(USE,i,j);if(need(C.get(k))){pick=[k,USE,i,j];break}}
   if(!pick)return;const [k,sc,i,j]=pick;const J=newJob(k,sc,i,j);const sg=BS+'|'+TS;J.ok=()=>BS+'|'+TS===sg&&(J.sc===USE||J.sc===PEND);JOB=J}}
 window.groundDraw=function(c){ready=new Set();check();
- /* la escala de los trozos no depende del ajuste automático de calidad (QS) */const s=cam.z*dpr,sc=q3(cam.z*Math.min(1.5,devicePixelRatio||1));if(Math.abs(sc-ZS)>1e-6){ZS=sc;ZT=T}
+ /* la escala de los trozos no depende del ajuste automático de calidad (QS) */const s=cam.z*dpr,sc=q3(cam.z*Math.min(window.DPRCAP||1.5,devicePixelRatio||1));if(Math.abs(sc-ZS)>1e-6){ZS=sc;ZT=T}
  /* margen de zoom (~40 %); tras un zoom mayor, la escala nueva se prepara en segundo plano y se cambia cuando está entera */
  if(!USE)USE=sc;if(sc!==USE&&T-ZT>=.8&&(sc/USE>1.42||sc/USE<.7))PEND=sc;else if(sc===USE)PEND=0;
  if(T!==lastT){lastT=T;try{pump()}catch(e){JOB=null}}
